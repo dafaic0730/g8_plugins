@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <style>
+        html { background: #1a1a2e; }
+        body { width: 700px; margin: 0; font-family: "Microsoft YaHei", sans-serif; background: #1a1a2e; color: #fff; padding: 30px; box-sizing: border-box; }
+        .container { background: linear-gradient(145deg, #16213e, #0f3460); border-radius: 15px; padding: 25px; box-shadow: 0 10px 20px rgba(0,0,0,0.5); min-height: 850px; }
+        .header { text-align: center; border-bottom: 2px solid #e94560; padding-bottom: 15px; margin-bottom: 20px; }
+        .title { font-size: 32px; font-weight: bold; color: #ffd700; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+        
+        .subtitle { font-size: 20px; color: #a9a9b3; margin-top: 15px; display: flex; align-items: center; justify-content: center; gap: 12px; }
+        .avatar { width: 45px; height: 45px; border-radius: 50%; object-fit: cover; border: 2px solid #e94560; box-shadow: 0 0 5px rgba(233, 69, 96, 0.5); }
+        
+        .results { margin: 20px 0; font-size: 24px; line-height: 1.8; }
+        .star5 { color: #ff69b4; font-weight: bold; text-shadow: 0 0 8px rgba(255,105,180,0.6); }
+        .star4 { color: #b768a2; }
+        .star3 { color: #e0e0e0; }
+        .footer { background: rgba(0,0,0,0.3); border-radius: 10px; padding: 15px; margin-top: 20px; font-size: 20px; }
+        .flex-row { display: flex; justify-content: space-between; margin: 10px 0; }
+        .label { color: #a9a9b3; }
+        .value.green { color: #4ade80; }
+        .value.yellow { color: #facc15; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="title">【{{ pool_name }}抽卡】</div>
+            <div class="title">(支持1~100抽)</div>
+            <div class="subtitle">
+                <img class="avatar" src="{{ user.avatar_url }}" alt="头像">
+                <span>团长：{{ user.nickname }}</span>
+            </div>
+        </div>
+        <div class="results">
+            {% for item in results %}
+                {% if "⭐⭐⭐⭐⭐" in item or "🌙🌙🌙🌙🌙" in item %}
+                    <div class="star5">{{ item }}</div>
+                {% elif "⭐⭐⭐⭐" in item or "🌙🌙🌙🌙" in item %}
+                    <div class="star4">{{ item }}</div>
+                {% else %}
+                    <div class="star3">{{ item }}</div>
+                {% endif %}
+            {% endfor %}
+        </div>
+        <div class="footer">
+            <div class="flex-row">
+                <span class="label">获得返利：</span>
+                <span><span class="value green">+{{ cb_g }} 绿票</span> | <span class="value yellow">+{{ cb_y }} 黄票</span></span>
+            </div>
+            <div class="flex-row">
+                <span class="label">当前余额：</span>
+                <span><span class="value green">{{ user.green_tickets }} 绿票</span> | <span class="value yellow">{{ user.yellow_tickets }} 黄票</span></span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

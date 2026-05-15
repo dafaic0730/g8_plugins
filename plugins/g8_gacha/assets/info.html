@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <style>
+        html { background: #1a1a2e; }
+        body { width: 700px; margin: 0; font-family: "Microsoft YaHei", sans-serif; background: #1a1a2e; color: #fff; padding: 30px; box-sizing: border-box; }
+        .container { background: #16213e; border-radius: 15px; padding: 30px; box-shadow: 0 10px 20px rgba(0,0,0,0.5); border: 1px solid #0f3460; min-height: 1050px; }
+        .header { text-align: center; border-bottom: 2px solid #e94560; padding-bottom: 20px; margin-bottom: 25px; }
+        .title { font-size: 36px; font-weight: bold; color: #4facfe; }
+        .section { margin-bottom: 25px; background: rgba(0,0,0,0.2); padding: 15px; border-radius: 10px; }
+        .sec-title { font-size: 24px; color: #ffd700; margin-bottom: 15px; border-left: 4px solid #e94560; padding-left: 10px; }
+        .row { display: flex; justify-content: space-between; font-size: 22px; margin-bottom: 12px; color: #e0e0e0; }
+        .highlight { color: #fff; font-weight: bold; }
+        .avatar { width: 80px; height: 80px; border-radius: 50%; border: 3px solid #e94560; margin-bottom: 10px; object-fit: cover; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <img class="avatar" src="{{ user.avatar_url }}" onerror="this.src='https://q1.qlogo.cn/g?b=qq&nk=10000&s=100'">
+            <div class="title">团长信息 - {{ user.nickname }}</div>
+        </div>
+        
+        <div class="section">
+            <div class="sec-title">个人信息</div>
+            <div class="row"><span>默认ID：</span><span class="highlight">{{ user.default_id or '' }}</span></div>
+            <div class="row"><span>绑定QQ：</span><span class="highlight">{{ user.bound_qq or '未绑定' }}</span></div>
+            <div class="row"><span>当前头衔：</span><span class="highlight">{{ title }}</span></div>
+            <div class="row"><span>累计经验：</span><span class="highlight">{{ exp }}</span></div>
+        </div>
+
+        <div class="section">
+            <div class="sec-title">资产清单</div>
+            <div class="row"><span>绿票数量：</span><span class="highlight" style="color:#4ade80;">{{ user.green_tickets }}</span></div>
+            <div class="row"><span>黄票数量：</span><span class="highlight" style="color:#facc15;">{{ user.yellow_tickets }}</span></div>
+        </div>
+
+        <div class="section">
+            <div class="sec-title">保底与概率</div>
+            <div class="row"><span>普池进度：{{ user.pity_normal }}/180</span> <span>限定进度：{{ user.pity_limited }}/120</span></div>
+            <div class="row"><span>黄票进度：{{ user.pity_yellow }}/200</span></div>
+            <div class="row"><span>三色5星率：{{ "%.2f"|format(r5) }}%</span> <span>光暗5星率：{{ "%.2f"|format(rml) }}%</span></div>
+        </div>
+
+        <div class="section">
+            <div class="sec-title">核心图鉴收集</div>
+            <div class="row"><span>三色5星：</span><span>角色 x{{ inv['3_color_5_hero'] }} | 羁绊 x{{ inv['3_color_5_arti'] }}</span></div>
+            <div class="row"><span>限定5星：</span><span>角色 x{{ inv['ltd_3_color_5_hero'] }} | 羁绊 x{{ inv['ltd_3_color_5_arti'] }}</span></div>
+            <div class="row"><span>光暗核心：</span><span>5星 x{{ inv['ml_5_hero'] }} | 4星 x{{ inv['ml_4_hero'] }}</span></div>
+        </div>
+    </div>
+</body>
+</html>

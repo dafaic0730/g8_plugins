@@ -1,0 +1,19 @@
+{
+    "match_threshold": {
+        "type": "float",
+        "description": "角色名匹配相似度阈值",
+        "hint": "降低此值可以提升模糊截图的识别率，但会增加误判",
+        "default": 0.65
+    },
+    "enable_debug": {
+        "type": "bool",
+        "description": "是否开启调试模式（输出详细识别信息）",
+        "default": false
+    },
+    "default_action_range": {
+        "type": "float",
+        "description": "行动值小数范围（±）",
+        "hint": "游戏显示整数，实际有2位小数，默认±0.5",
+        "default": 0.5
+    }
+}
